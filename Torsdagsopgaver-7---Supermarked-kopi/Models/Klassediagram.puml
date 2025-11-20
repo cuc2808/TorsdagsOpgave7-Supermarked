@@ -1,0 +1,44 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+class Vare{
+- int id
+- String navn
+- String prisDato
+- double pris
+- boolean isBudgetBrand
+- hashMap<vare> mængde
+- ArrayList<String> type
+- boolean erVejet
+- boolean erØko
++ boolean påTilbud()
+}
+
+class KasseApp{
+- Map<Vare, Stk> ScannedeVare
+- double moms
++ double totalPris()
++ double pris()
++ double rabat()
+
+}
+
+class Kassebon{
++ void printBon()
+}
+
+class Robot{
++ Collection<Vare> fyldIKurv(Collection<Vare> alleVarer)
+}
+
+class fileIO{
++ indlæsVare()
+}
+
+fileIO --> Vare
+Robot --> fileIO
+KasseApp --> Robot
+Kassebon --> KasseApp
+
+
+@enduml
