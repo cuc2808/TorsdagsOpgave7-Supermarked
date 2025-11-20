@@ -55,6 +55,7 @@ public class KasseApp {
         System.out.println("============================================================");
 
         double samletTotal = 0.0;
+        double totalRabat = 0.0; // Til at samle rabatten
 
         for (Map.Entry<Vare, Integer> entry : vareSorteret.entrySet()) {
             Vare v = entry.getKey();
@@ -64,21 +65,25 @@ public class KasseApp {
                     .filter(t -> t.getId() == v.getId())
                     .findFirst();
 
-            double pris = tilbud.map(TilbudsVare::getPris).orElse(v.getPris());
-            double totalPris = pris * antal;
+            double normalPris = v.getPris();
+            double tilbudspris = tilbud.map(TilbudsVare::getPris).orElse(normalPris);
+            double rabatPrVare = tilbud.map(t -> normalPris - t.getPris()).orElse(0.0); // rabat pr stk
+
+            double totalPris = tilbudspris * antal;
             samletTotal += totalPris;
 
             if (tilbud.isPresent()) {
-                System.out.printf(" - %s - %d stk - %.2f kr (tilbud: %.2f kr/stk)%n",
-                        v.getNavn(), antal, totalPris, pris);
+                System.out.printf(" - %s - %d stk - %.0f kr%n", v.getNavn(), antal, totalPris);
+                System.out.printf("   - rabat (-%.1f kr)%n", rabatPrVare * antal);
+                totalRabat += rabatPrVare * antal; // lægger rabat til total rabat
             } else {
-                System.out.printf(" - %s - %d stk - %.2f kr%n",
-                        v.getNavn(), antal, totalPris);
+                System.out.printf(" - %s - %d stk - %.0f kr%n", v.getNavn(), antal, totalPris);
             }
         }
 
         System.out.println("============================================================");
         System.out.printf("               TOTAL: %.2f kr.%n", samletTotal);
+        System.out.printf("               Du har sparet: %.2f kr.%n", totalRabat);
         System.out.println("               TAK FORDI DU HANDLEDE I FØTÆSK");
         System.out.println("============================================================");
     }

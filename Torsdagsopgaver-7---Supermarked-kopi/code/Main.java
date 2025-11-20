@@ -12,24 +12,6 @@ public class Main {
 
         nyKasseÅbnet.scanVare();
 
-        nyKasseÅbnet.printBon();
-
-//        for (Vare vare : Vare.alleVarer) {
-//            System.out.println(vare.toString());
-//        }
-//        System.out.println("NÆSTE TING");
-
-//        Robot nyRobot = new Robot();
-
-//        int i = 0;
-//
-//        for (Vare vare : nyRobot.fyldIKurv(Vare.alleVarer)) {
-//            System.out.println(vare + "\n");
-//            i++;
-//        }
-//        System.out.println(i);
-
-
-
+        nyKasseÅbnet.printBon(TilbudsVare.alleTilbud);
     }
 }
